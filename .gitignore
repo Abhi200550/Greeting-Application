@@ -27,3 +27,8 @@ dist-ssr
 .env
 *.weights
 *.pt
+
+# Local settings and shared configuration templates
+.env
+.env.*
+!.env.example

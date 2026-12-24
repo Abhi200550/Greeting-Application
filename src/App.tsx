@@ -1,32 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import { useClock } from './hooks/useClock';
+import { greetingFor } from './domain/greeting';
 import { Sun, Sunrise, Sunset, Moon, Clock } from 'lucide-react';
 
 function App() {
-  const [time, setTime] = useState(new Date());
-  const [greeting, setGreeting] = useState('');
-  const [icon, setIcon] = useState<React.ReactNode>(null);
-
-  useEffect(() => {
-    const timer = setInterval(() => setTime(new Date()), 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    const hours = time.getHours();
-    if (hours >= 5 && hours < 12) {
-      setGreeting('Good Morning');
-      setIcon(<Sunrise className="w-8 h-8 text-amber-500 animate-bounce" />);
-    } else if (hours >= 12 && hours < 17) {
-      setGreeting('Good Afternoon');
-      setIcon(<Sun className="w-8 h-8 text-yellow-500 animate-spin-slow" />);
-    } else if (hours >= 17 && hours < 21) {
-      setGreeting('Good Evening');
-      setIcon(<Sunset className="w-8 h-8 text-orange-500 animate-pulse" />);
-    } else {
-      setGreeting('Good Night');
-      setIcon(<Moon className="w-8 h-8 text-blue-500 animate-pulse" />);
-    }
-  }, [time]);
+  const time = useClock();
+  const greeting = greetingFor(time.getHours());
+  const icon = {
+    'Good Morning': <Sunrise className="w-8 h-8 text-amber-500 animate-bounce" />,
+    'Good Afternoon': <Sun className="w-8 h-8 text-yellow-500 animate-spin-slow" />,
+    'Good Evening': <Sunset className="w-8 h-8 text-orange-500 animate-pulse" />,
+    'Good Night': <Moon className="w-8 h-8 text-blue-500 animate-pulse" />,
+  }[greeting];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center">
